@@ -1,0 +1,172 @@
+{
+  "version": "business-capabilities-v1",
+  "roles": {
+    "operations": {
+      "name": "经营与统计 Agent",
+      "tools": ["analyze_data", "readonly_sql", "check_periods", "compare_periods", "change_contributions"],
+      "capabilities": ["metrics", "period_comparison", "contributions", "trend", "sql"],
+      "responsibility": "统一口径，核实变化，指标恒等式与结构贡献；提出需要其他业务域验证的解释。",
+      "limits": "当前无稳定季节估计、完整统计检验和因果识别工具。",
+      "max_steps": 5
+    },
+    "supply": {
+      "name": "商品与商家 Agent",
+      "tools": ["analyze_data", "readonly_sql", "seller_profile", "seller_peers", "seller_group_profile"],
+      "capabilities": ["metrics", "sql", "seller_profile", "seller_peers", "trend", "seller_group_profile"],
+      "responsibility": "商品成交结构、商家画像、描述性同类或指定对照；区分成交覆盖与在售供给。",
+      "limits": "没有商品名正文、细类、在售库存及上下架记录；不把有成交SKU当在售SKU。",
+      "max_steps": 5
+    },
+    "customers": {
+      "name": "客户分析 Agent",
+      "tools": ["analyze_data", "readonly_sql", "change_contributions"],
+      "capabilities": ["metrics", "sql", "contributions", "repeat", "trend"],
+      "responsibility": "观察买家、购买频次、RFM与窗口内复购，解释客户结构变化。",
+      "limits": "生命周期新客未知；统一观察窗口的客户队列工具待补。",
+      "max_steps": 5
+    },
+    "fulfillment": {
+      "name": "履约分析 Agent",
+      "tools": ["analyze_data", "readonly_sql", "compare_periods"],
+      "capabilities": ["metrics", "sql", "delivery", "trend", "period_comparison"],
+      "responsibility": "履约阶段、承诺时效、地区及商品属性分层，输出需要评论或外部证据验证的线索。",
+      "limits": "发运前耗时不等于纯仓库处理；无承运商、真实路线和产能。",
+      "max_steps": 5
+    },
+    "reviews": {
+      "name": "评论与体验 Agent",
+      "tools": ["comments"],
+      "capabilities": ["review_samples"],
+      "responsibility": "核查实际葡语样本、翻译归纳、保留原文引用，区分用户诉求与责任归因。",
+      "limits": "当前MCP最多4条等距样本，不是语义检索或主题总体统计。",
+      "max_steps": 5
+    }
+  },
+  "capabilities": {
+    "metrics": {
+      "status": "available",
+      "tools": ["analyze_data"],
+      "evidence": ["summary", "ranking", "status", "ratings", "payment"]
+    },
+    "period_comparison": {
+      "status": "available",
+      "tools": ["compare_periods"],
+      "evidence": ["period_comparison"]
+    },
+    "contributions": {
+      "status": "available",
+      "tools": ["change_contributions"],
+      "evidence": ["change_contributions"]
+    },
+    "trend": {
+      "status": "available",
+      "tools": ["analyze_data"],
+      "evidence": ["trend"]
+    },
+    "sql": {
+      "status": "available",
+      "tools": ["readonly_sql"],
+      "evidence": ["sql"]
+    },
+    "seller_profile": {
+      "status": "available",
+      "tools": ["seller_profile"],
+      "evidence": ["seller_profile"]
+    },
+    "seller_peers": {
+      "status": "available",
+      "tools": ["seller_peers"],
+      "evidence": ["seller_peers"]
+    },
+    "repeat": {
+      "status": "available",
+      "tools": ["analyze_data"],
+      "evidence": ["repeat"]
+    },
+    "delivery": {
+      "status": "available",
+      "tools": ["analyze_data"],
+      "evidence": ["delivery"],
+      "outputs": {
+        "stages": ["下单→付款审批", "审批→交承运商", "交承运商→送达", "下单→送达"],
+        "fields": ["有效订单", "中位数（天）", "P90（天）"],
+        "not_returned": ["packed打包节点", "揽收及时率", "物流异常率"]
+      }
+    },
+    "review_samples": {
+      "status": "available",
+      "tools": ["comments"],
+      "evidence": ["comments"],
+      "outputs": {
+        "sample_count": "最多4条等距评论，非代表性样本",
+        "fields": ["ref", "text", "full_text", "score"],
+        "completion": "分离概述、实际原文引文和中文译意，不将评论数字当经营统计"
+      }
+    },
+    "customer_cohorts": {
+      "status": "needs_tool",
+      "tools": [],
+      "gap": "需要按平台首次观察时间和可比跟踪窗口构建客户队列，当前复购不等于队列留存。"
+    },
+    "statistical_tests": {
+      "status": "needs_tool",
+      "tools": [],
+      "gap": "需要样本假设检查、效应量、置信区间、多重比较及完整结果。"
+    },
+    "seasonality": {
+      "status": "needs_tool",
+      "tools": [],
+      "gap": "需要日历可比检查；现有历史短且末期稀疏，不能保证可估稳定季节项。"
+    },
+    "fulfillment_segments": {
+      "status": "needs_tool",
+      "tools": [],
+      "gap": "属性与时间字段可由SQL读取，但缺统一分箱、分母、结构标准化与覆盖报告。"
+    },
+    "review_topics": {
+      "status": "deferred",
+      "tools": [],
+      "gap": "主题总体标签与评估集未建；评论语义检索为用户此前暂缓项。"
+    },
+    "inventory": {
+      "status": "needs_data",
+      "tools": [],
+      "gap": "缺在售SKU、库存、缺货与上下架时序。"
+    },
+    "profit": {
+      "status": "needs_data",
+      "tools": [],
+      "gap": "缺成本、退款及补贴完整流水。"
+    },
+    "marketing": {
+      "status": "needs_data",
+      "tools": [],
+      "gap": "缺投放、活动、实验分组与曝光转化数据。"
+    },
+    "historical_weather": {
+      "status": "needs_connector",
+      "tools": [],
+      "gap": "Open-Meteo历史再分析API有官方文档；项目未接天气MCP，须补坐标、时间对齐、缓存及来源元数据。"
+    },
+    "holidays": {
+      "status": "needs_data",
+      "tools": [],
+      "gap": "需核实巴西历史国家/州/市节假日及适用范围。"
+    },
+    "road_events": {
+      "status": "needs_data",
+      "tools": [],
+      "gap": "缺订单相关历史道路事件、路线、封路与承运商资料。"
+    },
+    "hub_resources": {
+      "status": "available_auxiliary",
+      "tools": ["hub_repo_search", "hub_repo_details"],
+      "gap": "Hugging Face资源发现，不等于执行推理或具备天气能力。"
+    },
+    "seller_group_profile": {
+      "status": "available",
+      "tools": ["seller_group_profile"],
+      "evidence": ["seller_group_profile"]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "max_recent_turns": 4,
+  "max_summary_chars": 1200,
+  "max_entities": 50,
+  "checkpoint_scan_limit": 64,
+  "_notes": {
+    "max_recent_turns": "保留近期摘要以承接追问；调大增加模型输入，完整原对话仍保存在会话库。",
+    "max_summary_chars": "摘要是历史语境而非新证据；调大会增加输入，调小可能遗漏调查线索。",
+    "max_entities": "保留查询返回的明确对象，防止大表挤占上下文；不是查询行数限制。",
+    "checkpoint_scan_limit": "只读恢复时扫描近期检查点，调大增加恢复耗时，不触发模型调用。"
+  }
+}

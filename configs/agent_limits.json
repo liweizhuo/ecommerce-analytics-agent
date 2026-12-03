@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "routing": {
+    "investigation_terms": [
+      "为什么",
+      "原因",
+      "诊断",
+      "归因",
+      "调查",
+      "对比",
+      "比较",
+      "分析",
+      "why",
+      "diagnos",
+      "investigat",
+      "compare"
+    ],
+    "investigation_tools": [
+      "delegate_investigation",
+      "delegate_seller_performance",
+      "delegate_business_agent",
+      "delegate_data_agent",
+      "delegate_review_agent",
+      "delegate_hub_agent",
+      "seller_group_profile",
+      "compare_periods",
+      "change_contributions"
+    ],
+    "notes": "配置的调查关键词、已有真实候选对象的续问、调查/Worker入口和真实委派工具自动选深档；可能让简短续问使用较宽资源上限，仍受所有授权预算和权限保护。模型不能指定宿主档位。",
+    "followup_with_entities": true
+  },
+  "profiles": {
+    "interactive": {
+      "input_bytes": 36000,
+      "sql_rows": 100,
+      "sql_timeout_seconds": 3,
+      "sql_max_chars": 4000,
+      "worker_steps": 6,
+      "tools_per_step": 1,
+      "max_decisions": 6,
+      "max_calls": 10,
+      "question_tokens": 60000,
+      "summary_reserve_tokens": 20000,
+      "answer_tokens": 1500,
+      "summary_tokens": 3000,
+      "agent_timeout_seconds": 120,
+      "tool_timeout_seconds": 45,
+      "sql_memory_mb": 256,
+      "sql_threads": 2,
+      "_notes": {
+        "input_bytes": {
+          "why": "36,000字节沿用轻问数的工具定义与少量证据规模，控制输入成本。",
+          "risk": "提高会增加输入费用、延迟和上下文干扰。"
+        },
+        "sql_rows": {
+          "why": "100行延续常规列表分页，避免把明细整表送入模型。",
+          "risk": "提高会增大内存、传输和模型输入。"
+        },
+        "sql_timeout_seconds": {
+          "why": "3秒面向交互式查询，避免慢SQL长期阻塞桌面使用。",
+          "risk": "提高会让复杂查询更久占用CPU。"
+        },
+        "sql_max_chars": {
+          "why": "4,000字符覆盖常用只读聚合，不鼓励冗长拼接。",
+          "risk": "长SQL更难审计，仍受AST、范围、禁文件校验。"
+        },
+        "worker_steps": {
+          "why": "6轮覆盖基础取证、一次纠错和完成提交；须不超过max_calls。",
+          "risk": "提高会增加模型调用与调查耗时；仍受同题/日/累计预算。"
+        },
+        "tools_per_step": {
+          "why": "1个只读工具便于轻问数的逐次确认与审计。",
+          "risk": "提高可能增加工作量；上下文变更和结束控制必须单独执行。"
+        },
+        "max_decisions": {
+          "why": "6轮限制轻问数发散，足够完成查询和简短跟进。",
+          "risk": "提高可能导致重复规划与费用增长。"
+        },
+        "max_calls": {
+          "why": "10次覆盖主流程及少量委派，不低于worker_steps以保持配置一致。",
+          "risk": "提高不授予额外日额/项目额，仍由真实台账原子预留。"
+        },
+        "question_tokens": {
+          "why": "60,000保留既有轻问数单题保护。",
+          "risk": "提高允许大调查，但不得超过日/累计授权和本批限制。"
+        },
+        "summary_reserve_tokens": {
+          "why": "20,000沿用轻问数的收尾空间，调查阶段不能占满。",
+          "risk": "过大挤占调查；过小可能没有总结空间。"
+        },
+        "answer_tokens": {
+          "why": "1,500限制普通问答输出长度和成本。",
+          "risk": "提高可能产生长回答并增加费用。"
+        },
+        "summary_tokens": {
+          "why": "3,000可容纳常规事实报告。",
+          "risk": "提高可能延长生成，需保留相应同题预算。"
+        },
+        "agent_timeout_seconds": {
+          "why": "120秒保留轻问数执行循环的等待保护。",
+          "risk": "提高允许更长调查，但用户等待更久。"
+        },
+        "tool_timeout_seconds": {
+          "why": "45秒容纳本地初始化和取证，防止Worker无限等待。",
+          "risk": "提高可能长时间等待不可用工具。"
+        },
+        "sql_memory_mb": {
+          "why": "256MB限制轻问数SQL对本机的额外内存占用。",
+          "risk": "提高可能挤占本机其他应用内存。"
+        },
+        "sql_threads": {
+          "why": "2个线程避免单次查询抢占桌面CPU。",
+          "risk": "提高可能抢占CPU；多Agent同时查数时尤其明显。"
+        }
+      }
+    },
+    "investigation": {
+      "input_bytes": 98304,
+      "sql_rows": 1000,
+      "sql_timeout_seconds": 15,
+      "sql_max_chars": 12000,
+      "worker_steps": 16,
+      "tools_per_step": 4,
+      "max_decisions": 12,
+      "max_calls": 48,
+      "question_tokens": 240000,
+      "summary_reserve_tokens": 32000,
+      "answer_tokens": 4000,
+      "summary_tokens": 6000,
+      "agent_timeout_seconds": 600,
+      "tool_timeout_seconds": 120,
+      "sql_memory_mb": 512,
+      "sql_threads": 2,
+      "_notes": {
+        "input_bytes": {
+          "why": "98,304字节为多来源调查保留上下文空间，覆盖本轮45KB以上的模拟调查。",
+          "risk": "提高会增加输入费用、延迟和上下文干扰。"
+        },
+        "sql_rows": {
+          "why": "1,000行允许商家×品类等更细分组，同时仍截断大结果。",
+          "risk": "提高会增大内存、传输和模型输入。"
+        },
+        "sql_timeout_seconds": {
+          "why": "15秒允许复杂CTE和分组聚合，但仍用真实interrupt限制计算。",
+          "risk": "提高会让复杂查询更久占用CPU。"
+        },
+        "sql_max_chars": {
+          "why": "12,000字符容纳调查中的多CTE与真实对象集合过滤。",
+          "risk": "长SQL更难审计，仍受AST、范围、禁文件校验。"
+        },
+        "worker_steps": {
+          "why": "16轮容纳依赖读取、多来源核实和纠错；须不超过max_calls。",
+          "risk": "提高会增加模型调用与调查耗时；仍受同题/日/累计预算。"
+        },
+        "tools_per_step": {
+          "why": "4个只读工具支持同轮交叉取证，又保持有限的执行队列。",
+          "risk": "提高可能增加工作量；上下文变更和结束控制必须单独执行。"
+        },
+        "max_decisions": {
+          "why": "12轮允许先规划、跨域补查再收尾；每轮仍有工具数量限制。",
+          "risk": "提高可能导致重复规划与费用增长。"
+        },
+        "max_calls": {
+          "why": "48次允许多个业务Worker与总结共享同题额度，仍不低于worker_steps。",
+          "risk": "提高不授予额外日额/项目额，仍由真实台账原子预留。"
+        },
+        "question_tokens": {
+          "why": "240,000为多模型决策和宽输入预留空间，但不授权突破每日或累计余额。",
+          "risk": "提高允许大调查，但不得超过日/累计授权和本批限制。"
+        },
+        "summary_reserve_tokens": {
+          "why": "32,000为多证据总结保留更宽输入空间，必须小于单题额度。",
+          "risk": "过大挤占调查；过小可能没有总结空间。"
+        },
+        "answer_tokens": {
+          "why": "4,000允许较完整的调查规划与多项事实说明，减少正常输出被截断。",
+          "risk": "提高可能产生长回答并增加费用。"
+        },
+        "summary_tokens": {
+          "why": "6,000为多域证据综合提供输出空间，不强制生成长文。",
+          "risk": "提高可能延长生成，需保留相应同题预算。"
+        },
+        "agent_timeout_seconds": {
+          "why": "600秒允许多轮深调查；它不是已实现完整取消的全链路硬截止。",
+          "risk": "提高允许更长调查，但用户等待更久。"
+        },
+        "tool_timeout_seconds": {
+          "why": "120秒给复杂调查工具更宽等待窗口；SQL还受更短专门超时。",
+          "risk": "提高可能长时间等待不可用工具。"
+        },
+        "sql_memory_mb": {
+          "why": "512MB容纳更复杂分组，但避免无上限内存扩张。",
+          "risk": "提高可能挤占本机其他应用内存。"
+        },
+        "sql_threads": {
+          "why": "仍用2个线程，避免多个Agent并发时线程数叠加过高。",
+          "risk": "提高可能抢占CPU；多Agent同时查数时尤其明显。"
+        }
+      }
+    }
+  },
+  "answer_repair": {
+    "interactive": {
+      "max_attempts": 1,
+      "why": "数据局部校验失败时最多一次定点修正，保留其余分析；设0只做本地修正。缓存和历史重放从不调用模型。",
+      "risk": "增加真实模型调用和Token，仍受同题、日额、累计及批次上限；不能修正时只处理问题片段。"
+    },
+    "investigation": {
+      "max_attempts": 1,
+      "why": "数据局部校验失败时最多一次定点修正，保留其余分析；设0只做本地修正。缓存和历史重放从不调用模型。",
+      "risk": "增加真实模型调用和Token，仍受同题、日额、累计及批次上限；不能修正时只处理问题片段。"
+    }
+  },
+  "investigation_workflow": {
+    "max_followup_rounds": 1,
+    "why": "仅对专业Agent基于本轮发现提出的具体任务补查一轮，完成调查闭环。",
+    "risk": "放宽会增加工具与模型调用，仍受同一任务预算、权限和超时保护；0关闭自动补查。"
+  }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Olist Studio · 经营分析工作台</title>
+    <link rel="stylesheet" href="/assets/studio.css" />
+    <script defer src="/assets/studio.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side">
+        <div class="brand">
+          <span class="logo">◈</span>
+          Olist Studio
+        </div>
+        <div class="sub">BUSINESS INTELLIGENCE</div>
+        <div
+          style="display: flex; background: #e9edf3; padding: 4px; border-radius: 10px; gap: 3px; margin-bottom: 25px"
+        >
+          <button
+            class="nav"
+            id="businessNav"
+            onclick="switchMode('business')"
+            style="text-align: center; font-size: 12px; padding: 9px 4px"
+          >
+            经营分析
+          </button>
+          <button
+            class="nav active"
+            id="assistantNav"
+            onclick="switchMode('assistant')"
+            style="text-align: center; font-size: 12px; padding: 9px 4px"
+          >
+            分析助手
+          </button>
+        </div>
+        <div id="businessTopics" style="display: none"></div>
+        <div id="assistantChildren"></div>
+        <div class="foot">
+          <span class="avatar">O</span>
+          电商经营工作台
+          <span style="float: right; padding-top: 6px">⌘</span>
+        </div>
+      </aside>
+      <main class="workspace">
+        <header class="top">
+          <div>
+            <span class="title" id="title">分析助手</span>
+            <span class="pill">经营工作台</span>
+          </div>
+          <div class="budget">正在读取用量…</div>
+        </header>
+        <section
+          id="businessWorkspace"
+          style="display: none; flex: 1; overflow: auto; padding: 34px 38px; background: #f7f9fc"
+        ></section>
+        <div class="body" id="chatWorkspace">
+          <section class="chat">
+            <div class="conversation" id="messages">正在加载本地工作台…</div>
+            <div class="composer">
+              <div class="inputbox">
+                <input
+                  disabled="disabled"
+                  id="question"
+                  onkeydown="if(event.key==='Enter')submit()"
+                  placeholder="描述你想了解的经营问题…"
+                />
+                <div class="inputbottom">
+                  <span>＋     ✧ 经营分析</span>
+                  <button class="send" disabled="disabled" onclick="submit()">↑</button>
+                </div>
+              </div>
+              <div class="scope">
+                <details>
+                  <summary>分析范围 · 全部品类 / 全部地区</summary>
+                  <div>
+                    <input type="date" value="2017-01-01" />
+                    —
+                    <input type="date" value="2017-06-30" />
+                  </div>
+                </details>
+                <span>Olist · 历史经营数据</span>
+              </div>
+            </div>
+          </section>
+          <aside class="evidence hidden" id="evidence"></aside>
+        </div>
+      </main>
+    </div>
+    <div id="floatingAssistant" hidden>
+      <button id="floatingLauncher" aria-label="打开看板助手">
+        ✧
+        <span>问问助手</span>
+      </button>
+      <section id="floatingPanel" hidden>
+        <header>
+          <div>
+            <b>看板助手</b>
+            <small id="floatingContext"></small>
+          </div>
+          <button id="floatingMinimize" aria-label="收起看板助手">−</button>
+        </header>
+        <div id="floatingMessages">
+          <div class="floatWelcome">
+            想进一步了解这张看板？
+            <br />
+            <span>可以询问指标含义、变化线索或继续分析。</span>
+          </div>
+        </div>
+        <div class="floatingCompose">
+          <textarea id="floatingQuestion" rows="2" maxlength="300" placeholder="针对当前看板提问…"></textarea>
+          <div>
+            <button id="floatingFull">在完整助手中继续 ↗</button>
+            <button id="floatingSend" aria-label="发送看板问题">↑</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

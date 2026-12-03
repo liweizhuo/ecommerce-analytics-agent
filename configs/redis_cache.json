@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "url": "redis://127.0.0.1:6380/0",
+  "ttl_seconds": 3600,
+  "socket_timeout_seconds": 0.15,
+  "retry_seconds": 10,
+  "namespace": "olist:dashboard:v1",
+  "_notes": {
+    "enabled": "仅缓存公开看板；OLIST_REDIS_ENABLED=0 可关闭。Redis断开时回退原查询。",
+    "ttl_seconds": "最多缓存一小时；数据和代码版本也参与key。更长TTL增加缓存占用。",
+    "socket_timeout_seconds": "本机访问超时150ms；过大可能拖慢失败回退。",
+    "retry_seconds": "连接失败后10秒再试，避免每次查询等待；更长会延后恢复。",
+    "url": "容器中的应用需使用redis服务名；可通过OLIST_REDIS_URL覆盖。不写密钥到配置。"
+  }
+}

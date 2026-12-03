@@ -1,0 +1,44 @@
+{
+  "enabled": false,
+  "total_token_budget": 100000,
+  "daily_token_budget": 20000,
+  "question_token_budget": 14000,
+  "max_calls_per_question": 2,
+  "max_calls_per_day": null,
+  "max_question_chars": 300,
+  "max_input_bytes_per_call": 7000,
+  "protocol_reserve_tokens": 1024,
+  "planner_output_tokens": 350,
+  "answer_output_tokens": 500,
+  "max_tool_rows_to_model": 8,
+  "max_tool_result_bytes": 4200,
+  "cache_ttl_seconds": 86400,
+  "request_timeout_seconds": 45,
+  "enable_thinking": false,
+  "batch_comment_analysis_enabled": false,
+  "note": "示例配置：填入模型密钥并确认预算后再启用；不含本地个人授权记录。",
+  "model_explanation_enabled": false,
+  "daily_token_budget_overrides": {},
+  "diagnosis": {
+    "max_decisions": 5,
+    "max_calls": 6,
+    "question_token_budget": 20000,
+    "timeout_seconds": 120,
+    "comment_samples": 4
+  },
+  "budget_sync": {
+    "enabled": true,
+    "default_counted": 20000,
+    "daily_counted": {},
+    "adjustments": []
+  },
+  "assistant": {
+    "max_decisions": 6,
+    "max_calls": 10,
+    "question_tokens": 60000,
+    "summary_reserve_tokens": 20000,
+    "input_bytes": 36000,
+    "answer_tokens": 1500,
+    "summary_tokens": 3000
+  }
+}

@@ -1,0 +1,46 @@
+# Local environments, credentials and personal budget grants
+.venv/
+.env
+.env.*
+!.env.example
+configs/llm_budget.json
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Installed tools, Python bytecode and local caches
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Runtime data, conversations, billing and generated artifacts
+/data/raw/*
+/data/processed/*
+/data/database/*
+/data/indexes/*
+/logs/*
+/outputs/*
+/evaluation/*
+/docs/data_audit.json
+/docs/data_audit.md
+/docs/data_source_manifest.json
+*.sqlite
+*.sqlite-*
+*.duckdb
+*.duckdb.wal
+*.log
+*.pid
+
+# OS/editor local state
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,12 @@
+{
+  "name": "olist-studio-dev",
+  "private": true,
+  "scripts": {
+    "format:web": "prettier --write app/studio_web scripts/check_frontend.mjs",
+    "check:web": "prettier --check app/studio_web scripts/check_frontend.mjs && node scripts/check_frontend.mjs"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2",
+    "acorn": "8.15.0"
+  }
+}

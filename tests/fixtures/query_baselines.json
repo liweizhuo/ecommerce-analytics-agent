@@ -1,0 +1,631 @@
+[
+  {
+    "id": "Q01",
+    "sql": "SELECT count(*) AS orders FROM fact_order",
+    "expected": [
+      {
+        "orders": 99441
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "sql": "SELECT order_status,count(*) AS orders FROM fact_order GROUP BY order_status ORDER BY order_status",
+    "expected": [
+      {
+        "order_status": "approved",
+        "orders": 2
+      },
+      {
+        "order_status": "canceled",
+        "orders": 625
+      },
+      {
+        "order_status": "created",
+        "orders": 5
+      },
+      {
+        "order_status": "delivered",
+        "orders": 96478
+      },
+      {
+        "order_status": "invoiced",
+        "orders": 314
+      },
+      {
+        "order_status": "processing",
+        "orders": 301
+      },
+      {
+        "order_status": "shipped",
+        "orders": 1107
+      },
+      {
+        "order_status": "unavailable",
+        "orders": 609
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "sql": "SELECT count(*) FILTER(WHERE valid_review) rated_orders,count(*) FILTER(WHERE low_score) low_orders,avg(cast(low_score AS INTEGER)) low_rate FROM fact_order",
+    "expected": [
+      {
+        "rated_orders": 98673,
+        "low_orders": 14494,
+        "low_rate": 0.1468892199487195
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "sql": "SELECT count(is_late) eligible,count(*) FILTER(WHERE is_late) late,avg(cast(is_late AS INTEGER)) late_rate FROM fact_order",
+    "expected": [
+      {
+        "eligible": 96470,
+        "late": 6534,
+        "late_rate": 0.06773090079817559
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "sql": "SELECT * FROM mart_monthly ORDER BY purchase_month",
+    "expected": [
+      {
+        "purchase_month": "2016-09-01",
+        "orders": 4,
+        "delivered_orders": 1,
+        "rated_orders": 4,
+        "low_score_orders": 4,
+        "text_rated_orders": 4,
+        "delivery_eligible_orders": 1,
+        "late_orders": 1,
+        "low_score_rate": 1.0,
+        "late_rate": 1.0,
+        "avg_delivery_days": 54.81319444444444
+      },
+      {
+        "purchase_month": "2016-10-01",
+        "orders": 324,
+        "delivered_orders": 265,
+        "rated_orders": 319,
+        "low_score_orders": 93,
+        "text_rated_orders": 232,
+        "delivery_eligible_orders": 265,
+        "late_orders": 2,
+        "low_score_rate": 0.29153605015673983,
+        "late_rate": 0.007547169811320755,
+        "avg_delivery_days": 19.60055878756114
+      },
+      {
+        "purchase_month": "2016-12-01",
+        "orders": 1,
+        "delivered_orders": 1,
+        "rated_orders": 1,
+        "low_score_orders": 0,
+        "text_rated_orders": 1,
+        "delivery_eligible_orders": 1,
+        "late_orders": 0,
+        "low_score_rate": 0.0,
+        "late_rate": 0.0,
+        "avg_delivery_days": 4.693020833333334
+      },
+      {
+        "purchase_month": "2017-01-01",
+        "orders": 800,
+        "delivered_orders": 750,
+        "rated_orders": 790,
+        "low_score_orders": 123,
+        "text_rated_orders": 372,
+        "delivery_eligible_orders": 750,
+        "late_orders": 22,
+        "low_score_rate": 0.15569620253164557,
+        "late_rate": 0.029333333333333333,
+        "avg_delivery_days": 12.647043518518519
+      },
+      {
+        "purchase_month": "2017-02-01",
+        "orders": 1780,
+        "delivered_orders": 1653,
+        "rated_orders": 1768,
+        "low_score_orders": 286,
+        "text_rated_orders": 804,
+        "delivery_eligible_orders": 1653,
+        "late_orders": 49,
+        "low_score_rate": 0.16176470588235295,
+        "late_rate": 0.029643073200241985,
+        "avg_delivery_days": 13.16882524898613
+      },
+      {
+        "purchase_month": "2017-03-01",
+        "orders": 2682,
+        "delivered_orders": 2546,
+        "rated_orders": 2661,
+        "low_score_orders": 377,
+        "text_rated_orders": 1139,
+        "delivery_eligible_orders": 2546,
+        "late_orders": 116,
+        "low_score_rate": 0.1416760616309658,
+        "late_rate": 0.04556166535742341,
+        "avg_delivery_days": 12.95118448783132
+      },
+      {
+        "purchase_month": "2017-04-01",
+        "orders": 2404,
+        "delivered_orders": 2303,
+        "rated_orders": 2387,
+        "low_score_orders": 369,
+        "text_rated_orders": 1006,
+        "delivery_eligible_orders": 2303,
+        "late_orders": 151,
+        "low_score_rate": 0.15458734813573524,
+        "late_rate": 0.06556665219279201,
+        "avg_delivery_days": 14.917912500402057
+      },
+      {
+        "purchase_month": "2017-05-01",
+        "orders": 3700,
+        "delivered_orders": 3546,
+        "rated_orders": 3666,
+        "low_score_orders": 468,
+        "text_rated_orders": 1517,
+        "delivery_eligible_orders": 3545,
+        "late_orders": 106,
+        "low_score_rate": 0.1276595744680851,
+        "late_rate": 0.029901269393511988,
+        "avg_delivery_days": 11.322362975369588
+      },
+      {
+        "purchase_month": "2017-06-01",
+        "orders": 3245,
+        "delivered_orders": 3135,
+        "rated_orders": 3218,
+        "low_score_orders": 410,
+        "text_rated_orders": 1350,
+        "delivery_eligible_orders": 3135,
+        "late_orders": 95,
+        "low_score_rate": 0.127408328154133,
+        "late_rate": 0.030303030303030304,
+        "avg_delivery_days": 12.011572704383015
+      },
+      {
+        "purchase_month": "2017-07-01",
+        "orders": 4026,
+        "delivered_orders": 3872,
+        "rated_orders": 3990,
+        "low_score_orders": 487,
+        "text_rated_orders": 1703,
+        "delivery_eligible_orders": 3872,
+        "late_orders": 108,
+        "low_score_rate": 0.12205513784461153,
+        "late_rate": 0.027892561983471075,
+        "avg_delivery_days": 11.592732387200602
+      },
+      {
+        "purchase_month": "2017-08-01",
+        "orders": 4331,
+        "delivered_orders": 4193,
+        "rated_orders": 4298,
+        "low_score_orders": 488,
+        "text_rated_orders": 1760,
+        "delivery_eligible_orders": 4193,
+        "late_orders": 122,
+        "low_score_rate": 0.11354118194509075,
+        "late_rate": 0.02909611256856666,
+        "avg_delivery_days": 11.147124655510542
+      },
+      {
+        "purchase_month": "2017-09-01",
+        "orders": 4285,
+        "delivered_orders": 4150,
+        "rated_orders": 4251,
+        "low_score_orders": 529,
+        "text_rated_orders": 1779,
+        "delivery_eligible_orders": 4150,
+        "late_orders": 182,
+        "low_score_rate": 0.12444130792754646,
+        "late_rate": 0.04385542168674699,
+        "avg_delivery_days": 11.851006528893322
+      },
+      {
+        "purchase_month": "2017-10-01",
+        "orders": 4631,
+        "delivered_orders": 4478,
+        "rated_orders": 4593,
+        "low_score_orders": 608,
+        "text_rated_orders": 1928,
+        "delivery_eligible_orders": 4478,
+        "late_orders": 187,
+        "low_score_rate": 0.13237535379925974,
+        "late_rate": 0.041759714158106295,
+        "avg_delivery_days": 11.856699698526114
+      },
+      {
+        "purchase_month": "2017-11-01",
+        "orders": 7544,
+        "delivered_orders": 7289,
+        "rated_orders": 7480,
+        "low_score_orders": 1404,
+        "text_rated_orders": 3069,
+        "delivery_eligible_orders": 7288,
+        "late_orders": 904,
+        "low_score_rate": 0.1877005347593583,
+        "late_rate": 0.12403951701427003,
+        "avg_delivery_days": 15.161131699241778
+      },
+      {
+        "purchase_month": "2017-12-01",
+        "orders": 5673,
+        "delivered_orders": 5513,
+        "rated_orders": 5612,
+        "low_score_orders": 920,
+        "text_rated_orders": 2319,
+        "delivery_eligible_orders": 5513,
+        "late_orders": 411,
+        "low_score_rate": 0.16393442622950818,
+        "late_rate": 0.07455106112824234,
+        "avg_delivery_days": 15.394918530107333
+      },
+      {
+        "purchase_month": "2018-01-01",
+        "orders": 7269,
+        "delivered_orders": 7069,
+        "rated_orders": 7201,
+        "low_score_orders": 1117,
+        "text_rated_orders": 3008,
+        "delivery_eligible_orders": 7069,
+        "late_orders": 403,
+        "low_score_rate": 0.1551173448132204,
+        "late_rate": 0.05700947800254633,
+        "avg_delivery_days": 14.080562613956118
+      },
+      {
+        "purchase_month": "2018-02-01",
+        "orders": 6728,
+        "delivered_orders": 6555,
+        "rated_orders": 6672,
+        "low_score_orders": 1394,
+        "text_rated_orders": 2882,
+        "delivery_eligible_orders": 6555,
+        "late_orders": 926,
+        "low_score_rate": 0.20893285371702638,
+        "late_rate": 0.14126620900076278,
+        "avg_delivery_days": 16.945137568155488
+      },
+      {
+        "purchase_month": "2018-03-01",
+        "orders": 7211,
+        "delivered_orders": 7003,
+        "rated_orders": 7148,
+        "low_score_orders": 1629,
+        "text_rated_orders": 3053,
+        "delivery_eligible_orders": 7003,
+        "late_orders": 1328,
+        "low_score_rate": 0.2278959149412423,
+        "late_rate": 0.18963301442239042,
+        "avg_delivery_days": 16.301410174409366
+      },
+      {
+        "purchase_month": "2018-04-01",
+        "orders": 6939,
+        "delivered_orders": 6798,
+        "rated_orders": 6883,
+        "low_score_orders": 894,
+        "text_rated_orders": 2766,
+        "delivery_eligible_orders": 6798,
+        "late_orders": 306,
+        "low_score_rate": 0.12988522446607584,
+        "late_rate": 0.04501323918799647,
+        "avg_delivery_days": 11.49924105367322
+      },
+      {
+        "purchase_month": "2018-05-01",
+        "orders": 6873,
+        "delivered_orders": 6749,
+        "rated_orders": 6839,
+        "low_score_orders": 814,
+        "text_rated_orders": 2710,
+        "delivery_eligible_orders": 6749,
+        "late_orders": 443,
+        "low_score_rate": 0.1190232490130136,
+        "late_rate": 0.06563935397836716,
+        "avg_delivery_days": 11.419028935356646
+      },
+      {
+        "purchase_month": "2018-06-01",
+        "orders": 6167,
+        "delivered_orders": 6099,
+        "rated_orders": 6141,
+        "low_score_orders": 662,
+        "text_rated_orders": 2436,
+        "delivery_eligible_orders": 6096,
+        "late_orders": 71,
+        "low_score_rate": 0.10780003256798568,
+        "late_rate": 0.011646981627296589,
+        "avg_delivery_days": 9.239216293167376
+      },
+      {
+        "purchase_month": "2018-07-01",
+        "orders": 6292,
+        "delivered_orders": 6159,
+        "rated_orders": 6247,
+        "low_score_orders": 694,
+        "text_rated_orders": 2464,
+        "delivery_eligible_orders": 6156,
+        "late_orders": 208,
+        "low_score_rate": 0.11109332479590203,
+        "late_rate": 0.03378817413905133,
+        "avg_delivery_days": 8.958636237154964
+      },
+      {
+        "purchase_month": "2018-08-01",
+        "orders": 6512,
+        "delivered_orders": 6351,
+        "rated_orders": 6485,
+        "low_score_orders": 709,
+        "text_rated_orders": 2449,
+        "delivery_eligible_orders": 6351,
+        "late_orders": 393,
+        "low_score_rate": 0.10932922127987664,
+        "late_rate": 0.061880018894662256,
+        "avg_delivery_days": 7.732779720458142
+      },
+      {
+        "purchase_month": "2018-09-01",
+        "orders": 16,
+        "delivered_orders": 0,
+        "rated_orders": 15,
+        "low_score_orders": 12,
+        "text_rated_orders": 12,
+        "delivery_eligible_orders": 0,
+        "late_orders": 0,
+        "low_score_rate": 0.8,
+        "late_rate": null,
+        "avg_delivery_days": null
+      },
+      {
+        "purchase_month": "2018-10-01",
+        "orders": 4,
+        "delivered_orders": 0,
+        "rated_orders": 4,
+        "low_score_orders": 3,
+        "text_rated_orders": 3,
+        "delivery_eligible_orders": 0,
+        "late_orders": 0,
+        "low_score_rate": 0.75,
+        "late_rate": null,
+        "avg_delivery_days": null
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "sql": "SELECT category,rated_orders,low_score_orders,round(100*low_score_rate,2) low_score_pct,\n late_orders,round(100*late_rate,2) late_pct,late_low,ontime_orders,ontime_low\n FROM mart_category WHERE rated_orders>=200 ORDER BY low_score_rate DESC,rated_orders DESC LIMIT 10",
+    "expected": [
+      {
+        "category": "office_furniture",
+        "rated_orders": 1229,
+        "low_score_orders": 265,
+        "low_score_pct": 21.56,
+        "late_orders": 99,
+        "late_pct": 8.06,
+        "late_low": 61,
+        "ontime_orders": 1130,
+        "ontime_low": 204
+      },
+      {
+        "category": "audio",
+        "rated_orders": 339,
+        "low_score_orders": 72,
+        "low_score_pct": 21.24,
+        "late_orders": 40,
+        "late_pct": 11.8,
+        "late_low": 31,
+        "ontime_orders": 299,
+        "ontime_low": 41
+      },
+      {
+        "category": "fixed_telephony",
+        "rated_orders": 207,
+        "low_score_orders": 35,
+        "low_score_pct": 16.91,
+        "late_orders": 9,
+        "late_pct": 4.35,
+        "late_low": 7,
+        "ontime_orders": 198,
+        "ontime_low": 28
+      },
+      {
+        "category": "home_confort",
+        "rated_orders": 340,
+        "low_score_orders": 57,
+        "low_score_pct": 16.76,
+        "late_orders": 35,
+        "late_pct": 10.29,
+        "late_low": 19,
+        "ontime_orders": 305,
+        "ontime_low": 38
+      },
+      {
+        "category": "bed_bath_table",
+        "rated_orders": 8976,
+        "low_score_orders": 1395,
+        "low_score_pct": 15.54,
+        "late_orders": 663,
+        "late_pct": 7.39,
+        "late_low": 428,
+        "ontime_orders": 8313,
+        "ontime_low": 967
+      },
+      {
+        "category": "furniture_decor",
+        "rated_orders": 6058,
+        "low_score_orders": 877,
+        "low_score_pct": 14.48,
+        "late_orders": 437,
+        "late_pct": 7.21,
+        "late_low": 267,
+        "ontime_orders": 5621,
+        "ontime_low": 610
+      },
+      {
+        "category": "computers_accessories",
+        "rated_orders": 6447,
+        "low_score_orders": 928,
+        "low_score_pct": 14.39,
+        "late_orders": 407,
+        "late_pct": 6.31,
+        "late_low": 251,
+        "ontime_orders": 6040,
+        "ontime_low": 677
+      },
+      {
+        "category": "home_construction",
+        "rated_orders": 455,
+        "low_score_orders": 64,
+        "low_score_pct": 14.07,
+        "late_orders": 29,
+        "late_pct": 6.37,
+        "late_low": 16,
+        "ontime_orders": 426,
+        "ontime_low": 48
+      },
+      {
+        "category": "telephony",
+        "rated_orders": 4042,
+        "low_score_orders": 562,
+        "low_score_pct": 13.9,
+        "late_orders": 287,
+        "late_pct": 7.1,
+        "late_low": 160,
+        "ontime_orders": 3755,
+        "ontime_low": 402
+      },
+      {
+        "category": "air_conditioning",
+        "rated_orders": 240,
+        "low_score_orders": 33,
+        "low_score_pct": 13.75,
+        "late_orders": 9,
+        "late_pct": 3.75,
+        "late_low": 6,
+        "ontime_orders": 231,
+        "ontime_low": 27
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "sql": "SELECT is_late,count(*) n,sum(cast(low_score AS INTEGER)) low,avg(cast(low_score AS INTEGER)) low_rate FROM diagnosis_population GROUP BY is_late ORDER BY is_late",
+    "expected": [
+      {
+        "is_late": false,
+        "n": 87456,
+        "low": 7827,
+        "low_rate": 0.0894964324917673
+      },
+      {
+        "is_late": true,
+        "n": 6270,
+        "low": 3908,
+        "low_rate": 0.6232854864433812
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "sql": "SELECT count(*) FILTER(WHERE seller_count>1) multi_seller,count(*) FILTER(WHERE category_count>1) multi_category FROM fact_order",
+    "expected": [
+      {
+        "multi_seller": 1278,
+        "multi_category": 786
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "sql": "SELECT count(*) n FROM fact_order WHERE valid_review AND has_text",
+    "expected": [
+      {
+        "n": 40766
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "sql": "SELECT * FROM mart_seller WHERE rated_orders>=200 ORDER BY low_score_orders DESC,seller_id LIMIT 10",
+    "expected": [
+      {
+        "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+        "rated_orders": 1655,
+        "low_score_orders": 281,
+        "low_score_rate": 0.16978851963746225,
+        "late_rate": 0.10030211480362537
+      },
+      {
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+        "rated_orders": 1774,
+        "low_score_orders": 273,
+        "low_score_rate": 0.15388951521984218,
+        "late_rate": 0.05298759864712514
+      },
+      {
+        "seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+        "rated_orders": 957,
+        "low_score_orders": 240,
+        "low_score_rate": 0.2507836990595611,
+        "late_rate": 0.09090909090909091
+      },
+      {
+        "seller_id": "cc419e0650a3c5ba77189a1882b7556a",
+        "rated_orders": 1642,
+        "low_score_orders": 211,
+        "low_score_rate": 0.1285018270401949,
+        "late_rate": 0.052984165651644335
+      },
+      {
+        "seller_id": "1f50f920176fa81dab994f9023523100",
+        "rated_orders": 1359,
+        "low_score_orders": 175,
+        "low_score_rate": 0.1287711552612215,
+        "late_rate": 0.08903605592347315
+      },
+      {
+        "seller_id": "ea8482cd71df3c1969d7b9473ff13abc",
+        "rated_orders": 1110,
+        "low_score_orders": 154,
+        "low_score_rate": 0.13873873873873874,
+        "late_rate": 0.08558558558558559
+      },
+      {
+        "seller_id": "1025f0e2d44d7041d6cf58b6550e0bfa",
+        "rated_orders": 872,
+        "low_score_orders": 140,
+        "low_score_rate": 0.16055045871559634,
+        "late_rate": 0.08142201834862385
+      },
+      {
+        "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "rated_orders": 1103,
+        "low_score_orders": 135,
+        "low_score_rate": 0.12239347234814144,
+        "late_rate": 0.10516772438803264
+      },
+      {
+        "seller_id": "da8622b14eb17ae2831f4ac5b9dab84a",
+        "rated_orders": 1267,
+        "low_score_orders": 134,
+        "low_score_rate": 0.10576164167324388,
+        "late_rate": 0.06550907655880031
+      },
+      {
+        "seller_id": "955fee9216a65b617aa5c0531780ce60",
+        "rated_orders": 1244,
+        "low_score_orders": 124,
+        "low_score_rate": 0.09967845659163987,
+        "late_rate": 0.06028938906752412
+      }
+    ]
+  }
+]
