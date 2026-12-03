@@ -113,8 +113,8 @@ npm ci
 
 ```dotenv
 LLM_API_KEY=
-LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-LLM_MODEL=qwen-plus
+LLM_BASE_URL=
+LLM_MODEL=
 ```
 
 接口与模型可调整。示例预算默认关闭模型调用；确认自己的额度后配置 `configs/llm_budget.json` 并启用。只浏览看板不需要模型密钥。
